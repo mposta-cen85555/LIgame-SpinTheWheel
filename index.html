@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Životní pojištění v číslech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Pracovní implementace podle dodaných brand guidelines */
+      --brand-blue: #287efd;
+      --brand-teal: #02a3a4;
+      --brand-forest: #028661;
+      --brand-apple: #0cb43f;
+      --brand-orange: #ff6130;
+      --brand-pink: #eb4c79;
+      --brand-aubergine: #721c7a;
+      --brand-stone: #24537b;
+      --brand-anthracite: #303030;
+      --brand-white: #ffffff;
+
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5fb;
+      --border: #dbe5f0;
+      --text: #303030;
+      --text-soft: #5f6b7a;
+      --shadow: 0 18px 40px rgba(36, 83, 123, 0.10);
+
+      --wheel-size: 420px;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+
+      --seen-segment: #b8cce0;
+      --current-segment: var(--brand-orange);
+      --wheel-ring: var(--brand-stone);
+      --focus: #287efd;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(40,126,253,0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(2,163,164,0.08), transparent 24%),
+        linear-gradient(180deg, #fbfcfe 0%, #f5f8fc 100%);
+      padding: 24px 16px 40px;
+    }
+
+    .app {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 26px 26px 22px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(
+        90deg,
+        var(--brand-blue) 0%,
+        var(--brand-teal) 18%,
+        var(--brand-forest) 36%,
+        var(--brand-apple) 52%,
+        var(--brand-pink) 68%,
+        var(--brand-aubergine) 82%,
+        var(--brand-orange) 100%
+      );
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-stone);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand-orange);
+      box-shadow: 20px 0 0 var(--brand-blue), 40px 0 0 var(--brand-teal);
+      margin-right: 48px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.05;
+      font-weight: 800;
+      color: var(--brand-stone);
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-soft);
+      max-width: 860px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .hero-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .hero-chip-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-soft);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-chip-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand-anthracite);
+      line-height: 1.1;
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(2, 163, 164, 0.08);
+      border: 1px solid rgba(2, 163, 164, 0.18);
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 520px) minmax(320px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .wheel-panel {
+      padding: 24px 20px 20px;
+      position: relative;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand-stone);
+    }
+
+    .panel-copy {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      min-height: 46px;
+      padding: 0 18px;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--brand-orange);
+      color: white;
+      box-shadow: 0 12px 28px rgba(255, 97, 48, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #eb5626;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--brand-blue);
+      border: 1px solid rgba(40, 126, 253, 0.22);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(40, 126, 253, 0.06);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--brand-stone);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    #printBtn {
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+
+    .wheel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .wheel-wrap {
+      width: var(--wheel-size);
+      height: var(--wheel-size);
+      position: relative;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 18px 28px rgba(36, 83, 123, 0.16));
+    }
+
+    .pointer-wrap {
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    @keyframes flick {
+      0%   { transform: translateX(-50%) rotate(0deg); }
+      30%  { transform: translateX(-50%) rotate(-18deg); }
+      65%  { transform: translateX(-50%) rotate(12deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    .flick { animation: flick 0.18s ease; }
+
+    #wheelSvg {
+      width: var(--wheel-size);
+      height: var(--wheel-size);
+      display: block;
+      outline: none;
+    }
+
+    #wheelSvg.spinnable { cursor: pointer; }
+    #wheelSvg.locked { cursor: default; }
+
+    .wheel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .status {
+      min-height: 24px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand-stone);
+    }
+
+    .info-panel {
+      padding: 24px;
+    }
+
+    .tracker-wrap {
+      margin-bottom: 18px;
+    }
+
+    .tracker-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tracker-title h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-stone);
+    }
+
+    .counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: var(--surface-soft);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tracker {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .dot {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      min-height: 60px;
+      background: #f8fafc;
+      color: #7b8794;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .dot strong {
+      font-size: 14px;
+      color: inherit;
+    }
+
+    .dot span {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .dot.seen {
+      background: rgba(40, 126, 253, 0.07);
+      border-color: rgba(40, 126, 253, 0.25);
+      color: var(--brand-stone);
+      cursor: pointer;
+    }
+
+    .dot.seen:hover {
+      transform: translateY(-1px);
+      background: rgba(40, 126, 253, 0.11);
+    }
+
+    .dot.current {
+      background: rgba(255, 97, 48, 0.08);
+      border-color: rgba(255, 97, 48, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(255, 97, 48, 0.12);
+    }
+
+    .landed-card {
+      display: none;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 28px rgba(36, 83, 123, 0.08);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .landed-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(36, 83, 123, 0.12);
+    }
+
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 8px;
+    }
+
+    .card-headline {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--brand-anthracite);
+      margin-bottom: 12px;
+    }
+
+    .card-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .card-stat strong {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--brand-stone);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .card-stat span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .card-hint {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .helper-box {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .helper-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brand-stone);
+    }
+
+    .helper-box p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-soft);
+    }
+
+    .modal-overlay,
+    .finish-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 32, 51, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .modal-overlay.open,
+    .finish-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: white;
+      border-radius: 24px;
+      border: 1px solid rgba(36, 83, 123, 0.12);
+      box-shadow: 0 24px 60px rgba(16, 32, 51, 0.28);
+      transform: translateY(12px);
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal-topbar {
+      height: 8px;
+      background: linear-gradient(
+        90deg,
+        var(--brand-blue) 0%,
+        var(--brand-teal) 18%,
+        var(--brand-forest) 36%,
+        var(--brand-apple) 52%,
+        var(--brand-pink) 68%,
+        var(--brand-aubergine) 82%,
+        var(--brand-orange) 100%
+      );
+      border-radius: 24px 24px 0 0;
+    }
+
+    .modal-body {
+      padding: 24px 24px 22px;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: white;
+      font: inherit;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-soft);
+    }
+
+    .close-x:hover {
+      background: var(--surface-soft);
+      color: var(--brand-stone);
+    }
+
+    .modal-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 8px;
+      padding-right: 56px;
+    }
+
+    .modal-title {
+      margin: 0 0 16px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.1;
+      color: var(--brand-anthracite);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .modal-stat {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(40,126,253,0.12), rgba(2,163,164,0.08)),
+        white;
+      border: 1px solid rgba(40, 126, 253, 0.16);
+    }
+
+    .modal-stat strong {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1;
+      color: var(--brand-stone);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+    }
+
+    .modal-stat span {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .section {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: white;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title.context { color: var(--brand-stone); }
+    .section-title.takeaway { color: var(--brand-forest); }
+    .section-title.source { color: var(--brand-aubergine); }
+
+    .section p {
+      margin: 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      color: var(--brand-blue);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .finish-box {
+      width: min(480px, 100%);
+      background: white;
+      border-radius: 28px;
+      border: 1px solid rgba(36, 83, 123, 0.12);
+      box-shadow: 0 24px 60px rgba(16, 32, 51, 0.28);
+      padding: 28px 26px 24px;
+      text-align: center;
+    }
+
+    .finish-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--brand-blue), var(--brand-teal));
+      color: white;
+      font-size: 36px;
+      font-weight: 800;
+      box-shadow: 0 16px 32px rgba(40, 126, 253, 0.22);
+    }
+
+    .finish-box h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      color: var(--brand-stone);
+      font-weight: 800;
+    }
+
+    .finish-box p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-soft);
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root { --wheel-size: 320px; }
+
+      body {
+        padding: 14px 10px 28px;
+      }
+
+      .hero,
+      .wheel-panel,
+      .info-panel {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tracker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel-head {
+        flex-direction: column;
+      }
+
+      .wheel-actions {
+        width: 100%;
+      }
+
+      .wheel-actions .btn {
+        width: 100%;
+      }
+
+      .modal-body {
+        padding: 20px 16px 18px;
+      }
+    }
+
+    @media print {
+      body { background: white; }
+      .hero, .panel { box-shadow: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> veřejně dostupná data pro rozhovor o životním pojištění</div>
+      <h1 id="appTitle">Životní pojištění v číslech</h1>
+      <p class="subtitle" id="appSubtitle">
+        Roztoč kolo a objev 10 statistik, které dávají rychlý kontext pro téma pracovní neschopnosti,
+        invalidity a hospitalizací. Po každém otočení klikni na kartu a otevři detail.
+      </p>
+
+      <div class="hero-grid" aria-hidden="true">
+        <div class="hero-chip">
+          <div class="hero-chip-label">DPN 2024</div>
+          <div class="hero-chip-value">2,44 mil.</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-label">Invalidita</div>
+          <div class="hero-chip-value">415 623</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-label">Akutní hospitalizace</div>
+          <div class="hero-chip-value">1,80 mil.</div>
+        </div>
+        <div class="hero-chip">
+          <div class="hero-chip-label">Formát</div>
+          <div class="hero-chip-value">10 karet</div>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        Poznámka: hospitalizační karty používají poslední dobře dohledatelný veřejný přehled ÚZIS/NRHZS
+        v citovaném zdroji za rok 2023.
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="panel wheel-panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Kolo statistik</h2>
+            <p class="panel-copy">Na kole jsou vždy jen čísla. Detail a význam pro životko se otevře až po kliknutí na kartu.</p>
+          </div>
+          <button class="btn btn-secondary" id="printBtn" aria-label="Vytisknout zobrazené statistiky">Tisk přehledu</button>
+        </div>
+
+        <div class="wheel-area">
+          <div class="wheel-wrap">
+            <div class="pointer-wrap" id="pointerWrap" aria-hidden="true">
+              <svg width="34" height="38" viewBox="0 0 34 38" fill="none">
+                <path d="M17 2L32 34H2L17 2Z" fill="#ff6130" stroke="white" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <svg id="wheelSvg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg"
+                 role="button" tabindex="0" aria-label="Roztočit kolo">
+              <circle cx="210" cy="210" r="206" fill="var(--wheel-ring)"></circle>
+              <g id="wheelG" style="transform-origin:210px 210px"></g>
+              <circle cx="210" cy="210" r="42" fill="white" stroke="var(--brand-blue)" stroke-width="4"></circle>
+              <text x="210" y="214" text-anchor="middle" dominant-baseline="middle"
+                    font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="var(--brand-blue)">TOČ</text>
+            </svg>
+          </div>
+
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+
+          <div class="wheel-actions">
+            <button class="btn btn-primary" id="spinBtn">Roztočit kolo</button>
+            <button class="btn btn-ghost" id="startOverBtn" style="display:none;">Začít znovu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel info-panel">
+        <div class="tracker-wrap">
+          <div class="tracker-title">
+            <h2>Postup</h2>
+            <div class="counter" id="counter">0 / 10 zobrazeno</div>
+          </div>
+          <div class="tracker" id="tracker" role="group" aria-label="Postup statistik"></div>
+        </div>
+
+        <div class="landed-card" id="landedCard" tabindex="0" role="button" aria-label="Otevřít statistiku">
+          <div class="card-kicker" id="cardNum"></div>
+          <div class="card-headline" id="cardHeadline"></div>
+          <div class="card-stat">
+            <strong id="cardStat"></strong>
+            <span id="cardStatSuffix"></span>
+          </div>
+          <div class="card-hint" id="cardHint">Klikni a otevři detail: co přesně číslo znamená a proč je důležité pro životní pojištění.</div>
+        </div>
+
+        <div class="helper-box">
+          <h3>Jak tu hru používat</h3>
+          <p>
+            Ideální je pustit ji jako krátký „icebreaker“ nebo opakovací blok. Každou statistiku můžeš po otevření
+            doplnit otázkou typu: <strong>„Co by tahle situace znamenala pro rozpočet domácnosti klienta?“</strong>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-topbar"></div>
+      <button class="close-x" id="modalClose" aria-label="Zavřít dialog">×</button>
+
+      <div class="modal-body">
+        <div class="modal-kicker" id="modalKicker"></div>
+        <h2 class="modal-title" id="modalTitle" tabindex="-1"></h2>
+
+        <div class="modal-stat">
+          <strong id="modalStat"></strong>
+          <span id="modalStatSuffix"></span>
+        </div>
+
+        <div class="section">
+          <div class="section-title context">Co říkají data</div>
+          <p id="modalContext"></p>
+        </div>
+
+        <div class="section">
+          <div class="section-title takeaway">Proč je to důležité pro životko</div>
+          <p id="modalTakeaway"></p>
+        </div>
+
+        <div class="section">
+          <div class="section-title source">Zdroj</div>
+          <p id="modalSourceLabel"></p>
+          <a class="source-link" id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer">Otevřít zdroj ↗</a>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modalDone">Zavřít a pokračovat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="finish-overlay" id="finishOverlay" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+    <div class="finish-box">
+      <div class="finish-icon" aria-hidden="true">✓</div>
+      <h2 id="finishTitle">Hotovo</h2>
+      <p>
+        Prošli jste všech 10 statistik. Teď je největší hodnota v tom, jak je přeložíte do konkrétního rozhovoru
+        s klientem: příjem, závazky, délka výpadku a dopad na rodinu.
+      </p>
+      <button class="btn btn-primary" id="finishBtn">Pokračovat</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      APP_TITLE: "Životní pojištění v číslech",
+      APP_SUBTITLE: "Roztoč kolo a objev 10 statistik, které dávají rychlý kontext pro téma pracovní neschopnosti, invalidity a hospitalizací.",
+      STORAGE_KEY: "cs_zivotko_spinner_stats_v1",
+      RISE_COMPLETION: true,
+      SEGMENT_COLORS: [
+        "#287efd", "#02a3a4", "#028661", "#0cb43f", "#eb4c79",
+        "#721c7a", "#24537b", "#ff6130", "#287efd", "#02a3a4"
+      ],
+      SEEN_COLOR: "#b8cce0",
+      CURRENT_COLOR: "#ff6130",
+      TIPS: [
+        {
+          num: 1,
+          title: "Ukončené případy DPN v roce 2024",
+          stat: "2 435 449",
+          statSuffix: "ukončených případů",
+          context: "Podle ČSSZ bylo v roce 2024 ukončeno 2 435 449 případů dočasné pracovní neschopnosti. Riziko krátkodobého nebo střednědobého výpadku příjmu je tedy masové, ne okrajové.",
+          takeaway: "V rozhovoru o životním pojištění je to dobrý most k tématu výpadku příjmu, rezerv domácnosti a toho, jak dlouho by klient zvládl běžné výdaje bez plné mzdy.",
+          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele DPN v letech 1993–2025 (stav k 31. 12. 2024)",
+          sourceUrl: "https://www.cssz.cz/nemocenska-statistika"
+        },
+        {
+          num: 2,
+          title: "Prostonané dny v DPN za rok 2024",
+          stat: "76 013 596",
+          statSuffix: "prostonaných dnů",
+          context: "Za rok 2024 připadlo podle ČSSZ na dočasnou pracovní neschopnost 76 013 596 prostonaných dnů. To ukazuje skutečný rozsah času, po který lidé zůstávají mimo práci.",
+          takeaway: "Tahle karta pomáhá otočit rozhovor od jedné konkrétní pojistné události k celkovému objemu ztraceného pracovního času a dopadu na příjem celé domácnosti.",
+          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele DPN v letech 1993–2025 (stav k 31. 12. 2024)",
+          sourceUrl: "https://www.cssz.cz/nemocenska-statistika"
+        },
+        {
+          num: 3,
+          title: "Průměrná délka jedné DPN v roce 2024",
+          stat: "31,21",
+          statSuffix: "dne",
+          context: "Průměrná doba trvání jednoho ukončeného případu DPN v roce 2024 byla 31,21 dne. Pro klienta je to rozdíl mezi pár dny volna a více než měsícem omezeného příjmu.",
+          takeaway: "Pro životko je důležité neřešit jen to, jestli něco nastane, ale jak dlouho to bude trvat. Právě délka výpadku často rozhodne, zda domácnost sahá do rezerv nebo začíná odkládat závazky.",
+          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele DPN v letech 1993–2025 (stav k 31. 12. 2024)",
+          sourceUrl: "https://www.cssz.cz/nemocenska-statistika"
+        },
+        {
+          num: 4,
+          title: "Vyplácené invalidní důchody k 31. 12. 2024",
+          stat: "415 623",
+          statSuffix: "vyplácených invalidních důchodů",
+          context: "Na konci roku 2024 bylo podle ČSSZ vypláceno 415 623 invalidních důchodů. Invalidita proto není výjimečná událost na okraji reality, ale velké společenské téma.",
+          takeaway: "Karta dobře otevírá otázku dlouhodobého dopadu zdravotního stavu na příjem. U klienta je vhodné přejít od obecné obavy k tomu, jak by domácnost fungovala při delším omezení pracovní schopnosti.",
+          sourceLabel: "ČSSZ – Statistická ročenka z oblasti důchodového pojištění 2024, základní přehled vyplácených důchodů",
+          sourceUrl: "https://www.cssz.cz/duchodova-statistika"
+        },
+        {
+          num: 5,
+          title: "Nejvíc se vyplácí invalidita 1. stupně",
+          stat: "180 812",
+          statSuffix: "důchodů 1. stupně",
+          context: "K 31. 12. 2024 evidovala ČSSZ 180 812 invalidních důchodů 1. stupně, 154 947 invalidních důchodů 3. stupně a 79 864 důchodů 2. stupně. Nejčastější tedy není nutně ten nejzávažnější stupeň.",
+          takeaway: "Pro životní pojištění je to dobrá korekce zkratky, že se má řešit jen nejhorší scénář. Klient může narazit i na méně extrémní, ale dlouhodobě finančně citelný stav.",
+          sourceLabel: "ČSSZ – Statistická ročenka z oblasti důchodového pojištění 2024, základní přehled vyplácených invalidních důchodů",
+          sourceUrl: "https://www.cssz.cz/duchodova-statistika"
+        },
+        {
+          num: 6,
+          title: "Nově přiznané invalidní důchody v roce 2024",
+          stat: "25 014",
+          statSuffix: "nových přiznání",
+          context: "V roce 2024 bylo nově přiznáno 7 556 invalidních důchodů 3. stupně, 3 696 důchodů 2. stupně a 13 762 důchodů 1. stupně. Dohromady je to 25 014 nových přiznání za jediný rok.",
+          takeaway: "Tahle karta funguje jako silný argument proti odkládání ochrany: nová invalidita se netýká jen malé skupiny lidí a její finanční dopad se obvykle neřeší až zpětně.",
+          sourceLabel: "ČSSZ – Statistická ročenka z oblasti důchodového pojištění 2024, počet nově přiznaných důchodů v roce 2024",
+          sourceUrl: "https://www.cssz.cz/duchodova-statistika"
+        },
+        {
+          num: 7,
+          title: "Průměrná výše invalidního důchodu 3. stupně",
+          stat: "17 325 Kč",
+          statSuffix: "průměrně měsíčně",
+          context: "Průměrná výše invalidního důchodu 3. stupně byla k 31. 12. 2024 podle ČSSZ 17 325 Kč. U 2. stupně činila 11 704 Kč a u 1. stupně 9 906 Kč.",
+          takeaway: "V e-learningu tahle karta pomáhá převést abstraktní pojem invalidita do konkrétní otázky: stačila by taková částka klientovi na běžné výdaje, hypotéku a chod rodiny?",
+          sourceLabel: "ČSSZ – Statistická ročenka z oblasti důchodového pojištění 2024, průměrná výše invalidních důchodů k 31. 12. 2024",
+          sourceUrl: "https://www.cssz.cz/duchodova-statistika"
+        },
+        {
+          num: 8,
+          title: "Akutní hospitalizační případy v ČR v roce 2023",
+          stat: "1 801 861",
+          statSuffix: "akutních hospitalizací",
+          context: "Ve veřejně dohledatelném přehledu ÚZIS/NRHZS za rok 2023 je uvedeno 1 801 861 akutních hospitalizačních případů v ČR. Hospitalizace tak nejsou okrajové téma, ale běžná realita zdravotního systému.",
+          takeaway: "Pro životko se tahle karta hodí k přechodu od obecné péče o zdraví k otázce, co by hospitalizace znamenala pro běžný chod domácnosti, práci a příjem klienta.",
+          sourceLabel: "ÚZIS / NRHZS – Strategické predikce potřeb rezortu zdravotnictví 2024, přehled akutní lůžkové péče (data 2023)",
+          sourceUrl: "https://drg.uzis.cz/res/file/konference-cz-drg-2024/03-dusek.pdf"
+        },
+        {
+          num: 9,
+          title: "Akutní hospitalizace s operací v roce 2023",
+          stat: "564 963",
+          statSuffix: "případů s operací",
+          context: "Ze stejného přehledu ÚZIS/NRHZS vyplývá, že v roce 2023 bylo 564 963 akutních hospitalizačních případů spojených s operací. To je vysoký objem situací, které často znamenají delší rekonvalescenci a omezení práce.",
+          takeaway: "Karta dobře otevírá téma následků zdravotní události: nejde jen o samotnou hospitalizaci, ale i o návrat do běžného režimu, délku omezení a navazující finanční tlak.",
+          sourceLabel: "ÚZIS / NRHZS – Strategické predikce potřeb rezortu zdravotnictví 2024, přehled akutní lůžkové péče (data 2023)",
+          sourceUrl: "https://drg.uzis.cz/res/file/konference-cz-drg-2024/03-dusek.pdf"
+        },
+        {
+          num: 10,
+          title: "Akutní hospitalizace ve věku 65–84 let v roce 2023",
+          stat: "636 300",
+          statSuffix: "hospitalizací",
+          context: "Podle stejného přehledu ÚZIS/NRHZS připadlo v roce 2023 na věkovou skupinu 65–84 let 636 300 akutních hospitalizací. Ve věku 85+ to bylo dalších 101 387 případů.",
+          takeaway: "V životním pojištění a rodinném finančním plánování se vyplatí připomínat i širší rodinný kontext: zdravotní událost se nemusí týkat jen živitele, ale i partnera nebo rodičů, na které rodina časově a finančně doplácí.",
+          sourceLabel: "ÚZIS / NRHZS – Strategické predikce potřeb rezortu zdravotnictví 2024, přehled akutní lůžkové péče (data 2023)",
+          sourceUrl: "https://drg.uzis.cz/res/file/konference-cz-drg-2024/03-dusek.pdf"
+        }
+      ]
+    };
+
+    const STORAGE_KEY = CONFIG.STORAGE_KEY;
+    const TOTAL = CONFIG.TIPS.length;
+    const CX = 210;
+    const CY = 210;
+    const R = 196;
+    const SEGMENT_DEG = 360 / TOTAL;
+
+    let seen = new Set();
+    let currentIndex = null;
+    let currentRotation = 0;
+    let spinning = false;
+    let mustOpenDetail = false;
+    let lastFocused = null;
+    let finishShown = false;
+    let completionSent = false;
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function safeSetItem(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
+
+    function safeGetItem(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function saveState() {
+      safeSetItem(STORAGE_KEY, JSON.stringify({
+        seen: [...seen],
+        rotation: currentRotation,
+        finishShown
+      }));
+    }
+
+    function loadState() {
+      const raw = safeGetItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        seen = new Set(parsed.seen || []);
+        currentRotation = Number(parsed.rotation || 0);
+        finishShown = Boolean(parsed.finishShown);
+      } catch (e) {}
+    }
+
+    function notifyRiseHeight() {
+      const height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "setHeight", height }, "*");
+      }
+    }
+
+    function sendRiseCompletion() {
+      if (!CONFIG.RISE_COMPLETION || completionSent) return;
+      try {
+        window.parent.postMessage({ type: "complete" }, "*");
+      } catch (e) {}
+      completionSent = true;
+    }
+
+    function polarToXY(angleDeg, radius) {
+      const rad = angleDeg * Math.PI / 180;
+      return {
+        x: CX + radius * Math.cos(rad),
+        y: CY + radius * Math.sin(rad)
+      };
+    }
+
+    function buildWheel() {
+      const g = $("wheelG");
+      g.innerHTML = "";
+
+      for (let i = 0; i < TOTAL; i++) {
+        const start = -90 + i * SEGMENT_DEG;
+        const end = start + SEGMENT_DEG;
+        const p0 = polarToXY(start, R);
+        const p1 = polarToXY(end, R);
+        const midAngle = start + SEGMENT_DEG / 2;
+        const labelPoint = polarToXY(midAngle, R * 0.68);
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const fill = i === currentIndex
+          ? CONFIG.CURRENT_COLOR
+          : seen.has(i)
+            ? CONFIG.SEEN_COLOR
+            : CONFIG.SEGMENT_COLORS[i % CONFIG.SEGMENT_COLORS.length];
+
+        path.setAttribute("d", `M ${CX} ${CY} L ${p0.x} ${p0.y} A ${R} ${R} 0 0 1 ${p1.x} ${p1.y} Z`);
+        path.setAttribute("fill", fill);
+        path.setAttribute("stroke", "rgba(255,255,255,0.78)");
+        path.setAttribute("stroke-width", "2");
+        g.appendChild(path);
+
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", labelPoint.x);
+        label.setAttribute("y", labelPoint.y);
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("dominant-baseline", "middle");
+        label.setAttribute("font-family", "Inter, sans-serif");
+        label.setAttribute("font-size", "16");
+        label.setAttribute("font-weight", "800");
+        label.setAttribute("fill", i === currentIndex || !seen.has(i) ? "#ffffff" : "rgba(36,83,123,0.72)");
+        label.setAttribute("transform", `rotate(${midAngle + 90}, ${labelPoint.x}, ${labelPoint.y})`);
+        label.textContent = String(i + 1).padStart(2, "0");
+        g.appendChild(label);
+
+        if (seen.has(i) && i !== currentIndex) {
+          const checkPoint = polarToXY(midAngle, R * 0.42);
+          const check = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          check.setAttribute("x", checkPoint.x);
+          check.setAttribute("y", checkPoint.y);
+          check.setAttribute("text-anchor", "middle");
+          check.setAttribute("dominant-baseline", "middle");
+          check.setAttribute("font-family", "Inter, sans-serif");
+          check.setAttribute("font-size", "18");
+          check.setAttribute("font-weight", "800");
+          check.setAttribute("fill", "rgba(36,83,123,0.74)");
+          check.textContent = "✓";
+          g.appendChild(check);
+        }
+      }
+    }
+
+    function applyRotation(deg) {
+      $("wheelG").style.transform = `rotate(${deg}deg)`;
+    }
+
+    function segmentAtRotation(deg) {
+      const normalized = ((deg % 360) + 360) % 360;
+      return Math.floor(((360 - normalized) % 360) / SEGMENT_DEG) % TOTAL;
+    }
+
+    function pickUnseen() {
+      const unseen = CONFIG.TIPS.map((_, i) => i).filter(i => !seen.has(i));
+      if (!unseen.length) return null;
+      return unseen[Math.floor(Math.random() * unseen.length)];
+    }
+
+    function targetAngleForSegment(index) {
+      return (360 - ((index + 0.5) * SEGMENT_DEG) % 360) % 360;
+    }
+
+    function flickPointer() {
+      const pointer = $("pointerWrap");
+      pointer.classList.remove("flick");
+      void pointer.offsetWidth;
+      pointer.classList.add("flick");
+      pointer.addEventListener("animationend", () => pointer.classList.remove("flick"), { once: true });
+    }
+
+    function setStatus(text) {
+      if (text) {
+        $("status").textContent = text;
+        return;
+      }
+
+      if (seen.size === 0) {
+        $("status").textContent = "Roztoč kolo a objev první statistiku.";
+      } else if (seen.size === TOTAL) {
+        $("status").textContent = "Máte zobrazených všech 10 statistik.";
+      } else if (mustOpenDetail) {
+        $("status").textContent = "Klikni na kartu vpravo, otevři detail a pak pokračuj.";
+      } else {
+        $("status").textContent = `${seen.size} z ${TOTAL} statistik zobrazeno`;
+      }
+    }
+
+    function updateCounter() {
+      $("counter").textContent = `${seen.size} / ${TOTAL} zobrazeno`;
+    }
+
+    function updateTracker() {
+      const tracker = $("tracker");
+      tracker.innerHTML = "";
+
+      CONFIG.TIPS.forEach((item, i) => {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (seen.has(i) ? " seen" : "") + (currentIndex === i ? " current" : "");
+        dot.innerHTML = `
+          <strong>${String(i + 1).padStart(2, "0")}</strong>
+          <span>${escapeHtml(seen.has(i) ? item.title : "Zatím nezobrazeno")}</span>
+        `;
+        if (seen.has(i)) {
+          dot.setAttribute("tabindex", "0");
+          dot.setAttribute("role", "button");
+          dot.setAttribute("aria-label", `Znovu otevřít statistiku ${i + 1}: ${item.title}`);
+          dot.addEventListener("click", () => openModal(i));
+          dot.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openModal(i);
+            }
+          });
+        }
+        tracker.appendChild(dot);
+      });
+      updateCounter();
+      notifyRiseHeight();
+    }
+
+    function showCard(index) {
+      const item = CONFIG.TIPS[index];
+      $("cardNum").textContent = `STATISTIKA ${item.num} / ${TOTAL}`;
+      $("cardHeadline").textContent = item.title;
+      $("cardStat").textContent = item.stat;
+      $("cardStatSuffix").textContent = item.statSuffix || "";
+      const card = $("landedCard");
+      card.style.display = "block";
+      card.setAttribute("aria-label", `Otevřít statistiku ${item.num}: ${item.title}`);
+      card.onclick = () => openModal(index);
+      card.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openModal(index);
+        }
+      };
+      notifyRiseHeight();
+    }
+
+    function hideCard() {
+      $("landedCard").style.display = "none";
+    }
+
+    function lockSpin() {
+      mustOpenDetail = true;
+      $("spinBtn").disabled = true;
+      $("wheelSvg").classList.remove("spinnable");
+      $("wheelSvg").classList.add("locked");
+      $("wheelSvg").setAttribute("aria-label", "Nejdřív otevřete detail karty");
+      setStatus();
+    }
+
+    function unlockSpin() {
+      mustOpenDetail = false;
+      $("spinBtn").disabled = seen.size >= TOTAL;
+      if (seen.size < TOTAL) {
+        $("wheelSvg").classList.add("spinnable");
+        $("wheelSvg").classList.remove("locked");
+        $("wheelSvg").setAttribute("aria-label", "Roztočit kolo");
+      }
+      setStatus();
+    }
+
+    function spin() {
+      if (spinning || mustOpenDetail || seen.size >= TOTAL) return;
+
+      const target = pickUnseen();
+      if (target === null) return;
+
+      hideCard();
+      currentIndex = null;
+      buildWheel();
+
+      spinning = true;
+      $("spinBtn").disabled = true;
+
+      const finalAngle = targetAngleForSegment(target);
+      const from = currentRotation;
+      let extra = (finalAngle - (currentRotation % 360) + 360) % 360;
+      if (extra < 24) extra += 360;
+      const totalRotation = currentRotation + extra + (4 + Math.floor(Math.random() * 3)) * 360;
+      const duration = 3600;
+      const startTime = performance.now();
+      let lastSegment = -1;
+
+      function frame(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        const rotation = from + (totalRotation - from) * eased;
+        applyRotation(rotation);
+
+        const active = segmentAtRotation(rotation);
+        if (active !== lastSegment) {
+          flickPointer();
+          lastSegment = active;
+        }
+
+        if (p < 1) {
+          requestAnimationFrame(frame);
+          return;
+        }
+
+        currentRotation = totalRotation;
+        currentIndex = target;
+        seen.add(target);
+        spinning = false;
+
+        buildWheel();
+        updateTracker();
+        showCard(target);
+        lockSpin();
+        saveState();
+        sendRiseCompletion();
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function populateSource(item) {
+      $("modalSourceLabel").textContent = item.sourceLabel || "";
+      const link = $("modalSourceLink");
+      if (item.sourceUrl) {
+        link.style.display = "inline-flex";
+        link.href = item.sourceUrl;
+      } else {
+        link.style.display = "none";
+        link.removeAttribute("href");
+      }
+    }
+
+    function openModal(index) {
+      const item = CONFIG.TIPS[index];
+      lastFocused = document.activeElement;
+
+      $("modalKicker").textContent = `STATISTIKA ${item.num} / ${TOTAL}`;
+      $("modalTitle").textContent = item.title;
+      $("modalStat").textContent = item.stat;
+      $("modalStatSuffix").textContent = item.statSuffix || "";
+      $("modalContext").textContent = item.context;
+      $("modalTakeaway").textContent = item.takeaway;
+      populateSource(item);
+
+      $("modalOverlay").classList.add("open");
+      setTimeout(() => $("modalTitle").focus(), 30);
+      notifyRiseHeight();
+    }
+
+    function closeModal() {
+      $("modalOverlay").classList.remove("open");
+      if (lastFocused) lastFocused.focus();
+      unlockSpin();
+
+      if (seen.size === TOTAL && !finishShown) {
+        finishShown = true;
+        saveState();
+        setTimeout(showFinish, 180);
+      }
+    }
+
+    function showFinish() {
+      $("finishOverlay").classList.add("open");
+      setTimeout(() => $("finishBtn").focus(), 30);
+    }
+
+    function closeFinish() {
+      $("finishOverlay").classList.remove("open");
+      $("startOverBtn").style.display = "inline-flex";
+      $("spinBtn").disabled = true;
+      notifyRiseHeight();
+    }
+
+    function resetAll() {
+      seen = new Set();
+      currentIndex = null;
+      currentRotation = 0;
+      spinning = false;
+      mustOpenDetail = false;
+      finishShown = false;
+
+      applyRotation(0);
+      buildWheel();
+      updateTracker();
+      hideCard();
+      $("startOverBtn").style.display = "none";
+      unlockSpin();
+      setStatus("Roztoč kolo a objev první statistiku.");
+      saveState();
+      notifyRiseHeight();
+    }
+
+    function printSeen() {
+      const visible = [...seen].sort((a, b) => a - b).map(i => CONFIG.TIPS[i]);
+      if (!visible.length) return;
+
+      const content = visible.map(item => `
+        <section style="margin-bottom:28px; padding-bottom:22px; border-bottom:1px solid #dbe5f0;">
+          <div style="font-family:Inter,sans-serif; font-size:12px; font-weight:800; color:#287efd; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px;">
+            Statistika ${item.num}
+          </div>
+          <h2 style="font-family:Inter,sans-serif; margin:0 0 10px; font-size:24px; line-height:1.2; color:#24537b;">
+            ${escapeHtml(item.title)}
+          </h2>
+          <div style="font-family:Inter,sans-serif; font-weight:800; font-size:34px; color:#303030; margin-bottom:12px;">
+            ${escapeHtml(item.stat)} <span style="font-size:16px; font-weight:700; color:#5f6b7a;">${escapeHtml(item.statSuffix || "")}</span>
+          </div>
+          <p style="font-size:15px; line-height:1.7; color:#303030; margin:0 0 10px;">
+            ${escapeHtml(item.context)}
+          </p>
+          <div style="background:#f1f5fb; border:1px solid #dbe5f0; border-radius:12px; padding:12px 14px; margin:0 0 12px;">
+            <div style="font-family:Inter,sans-serif; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:#028661; margin-bottom:6px;">
+              Proč je to důležité pro životko
+            </div>
+            <p style="font-size:15px; line-height:1.7; color:#303030; margin:0;">
+              ${escapeHtml(item.takeaway)}
+            </p>
+          </div>
+          <div style="font-size:13px; line-height:1.6; color:#5f6b7a;">
+            <strong>Zdroj:</strong> ${escapeHtml(item.sourceLabel)}
+            ${item.sourceUrl ? `<br><a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" style="color:#287efd;">${escapeHtml(item.sourceUrl)}</a>` : ""}
+          </div>
+        </section>
+      `).join("");
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Pro tisk povolte vyskakovací okna.");
+        return;
+      }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="cs">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Životní pojištění v číslech – tisk</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+          <style>
+            body {
+              font-family: Inter, sans-serif;
+              margin: 0 auto;
+              max-width: 860px;
+              padding: 36px 28px;
+              color: #303030;
+            }
+            h1 {
+              margin: 0 0 12px;
+              font-size: 34px;
+              color: #24537b;
+              line-height: 1.05;
+            }
+            .meta {
+              margin-bottom: 24px;
+              font-size: 14px;
+              line-height: 1.6;
+              color: #5f6b7a;
+            }
+            @media print {
+              body { padding: 18px; }
+              a { color: inherit; text-decoration: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <h1>Životní pojištění v číslech</h1>
+          <div class="meta">
+            Přehled statistik, které už byly ve hře zobrazeny. Vygenerováno ${new Date().toLocaleString("cs-CZ")}.
+          </div>
+          ${content}
+        </body>
+        </html>
+      `);
+      win.document.close();
+      win.onload = () => {
+        win.focus();
+        win.print();
+      };
+    }
+
+    function init() {
+      $("appTitle").textContent = CONFIG.APP_TITLE;
+      $("appSubtitle").textContent = CONFIG.APP_SUBTITLE;
+
+      loadState();
+      buildWheel();
+      applyRotation(currentRotation);
+      updateTracker();
+
+      if (seen.size > 0) {
+        setStatus();
+      } else {
+        setStatus("Roztoč kolo a objev první statistiku.");
+      }
+
+      if (seen.size >= TOTAL) {
+        $("spinBtn").disabled = true;
+        $("startOverBtn").style.display = "inline-flex";
+      } else {
+        unlockSpin();
+      }
+
+      $("spinBtn").addEventListener("click", spin);
+      $("startOverBtn").addEventListener("click", resetAll);
+      $("printBtn").addEventListener("click", printSeen);
+
+      $("wheelSvg").classList.add("spinnable");
+      $("wheelSvg").addEventListener("click", spin);
+      $("wheelSvg").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          spin();
+        }
+      });
+
+      $("modalClose").addEventListener("click", closeModal);
+      $("modalDone").addEventListener("click", closeModal);
+      $("modalOverlay").addEventListener("click", (e) => {
+        if (e.target === $("modalOverlay")) closeModal();
+      });
+
+      $("finishBtn").addEventListener("click", closeFinish);
+      $("finishOverlay").addEventListener("click", (e) => {
+        if (e.target === $("finishOverlay")) closeFinish();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if ($("modalOverlay").classList.contains("open")) closeModal();
+          if ($("finishOverlay").classList.contains("open")) closeFinish();
+        }
+      });
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(notifyRiseHeight).observe(document.body);
+      }
+      window.addEventListener("load", notifyRiseHeight);
+      notifyRiseHeight();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
