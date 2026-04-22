@@ -326,13 +326,6 @@
       line-height: 1.5;
     }
 
-    /* ── Print button ──────────────────────────────── */
-    #printBtn {
-      min-height: 38px;
-      padding: 0 14px;
-      font-size: 13px;
-    }
-
     /* ── Modal ─────────────────────────────────────── */
     .modal-overlay,
     .finish-overlay {
@@ -659,9 +652,6 @@
       <div class="card-hint">Klikni a otevři detail statistiky.</div>
     </div>
 
-    <!-- Print -->
-    <button class="btn btn-secondary" id="printBtn" aria-label="Vytisknout zobrazené statistiky">Tisk přehledu</button>
-
   </main>
 
   <!-- Modal -->
@@ -719,7 +709,7 @@
     const CONFIG = {
       APP_TITLE: "Životní pojištění v číslech",
       APP_SUBTITLE: "Roztoč kolo a objev 10 statistik pro téma životního pojištění.",
-      STORAGE_KEY: "cs_zivotko_spinner_stats_v1",
+      STORAGE_KEY: "cs_zivotko_spinner_stats_v2",
       RISE_COMPLETION: true,
       SEGMENT_COLORS: [
         "#287efd","#02a3a4","#028661","#0cb43f","#eb4c79",
@@ -730,36 +720,26 @@
       TIPS: [
         {
           num: 1,
-          headline: "Ukončené případy DPN v roce 2024",
+          headline: "Ukončené případy pracovní neschopnosti v roce 2024",
           stat: "2 435 449",
           statSuffix: "ukončených případů",
-          context: "Podle ČSSZ bylo v roce 2024 ukončeno 2 435 449 případů dočasné pracovní neschopnosti. Riziko krátkodobého nebo střednědobého výpadku příjmu je tedy masové, ne okrajové.",
+          context: "Podle ČSSZ bylo v roce 2024 ukončeno 2 435 449 případů pracovní neschopnosti. Riziko krátkodobého nebo střednědobého výpadku příjmu je tedy masové, ne okrajové.",
           takeaway: "V rozhovoru o životním pojištění je to dobrý most k tématu výpadku příjmu, rezerv domácnosti a toho, jak dlouho by klient zvládl běžné výdaje bez plné mzdy.",
-          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele DPN v letech 1993–2025 (stav k 31. 12. 2024)",
+          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele pracovní neschopnosti v letech 1993–2025 (stav k 31. 12. 2024)",
           sourceUrl: "https://www.cssz.cz/nemocenska-statistika"
         },
         {
           num: 2,
-          headline: "Prostonané dny v DPN za rok 2024",
-          stat: "76 013 596",
-          statSuffix: "prostonaných dnů",
-          context: "Za rok 2024 připadlo podle ČSSZ na dočasnou pracovní neschopnost 76 013 596 prostonaných dnů. To ukazuje skutečný rozsah času, po který lidé zůstávají mimo práci.",
-          takeaway: "Tahle karta pomáhá otočit rozhovor od jedné konkrétní pojistné události k celkovému objemu ztraceného pracovního času a dopadu na příjem celé domácnosti.",
-          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele DPN v letech 1993–2025 (stav k 31. 12. 2024)",
+          headline: "Průměrná délka jedné pracovní neschopnosti v roce 2024",
+          stat: "31,21",
+          statSuffix: "dne",
+          context: "Průměrná doba trvání jednoho ukončeného případu pracovní neschopnosti (PN) v roce 2024 byla 31,21 dne. Pro klienta je to rozdíl mezi pár dny volna a více než měsícem omezeného příjmu.",
+          takeaway: "Pro životko je důležité neřešit jen to, jestli něco nastane, ale jak dlouho to bude trvat. Právě délka výpadku často rozhodne, zda domácnost sahá do rezerv nebo začíná odkládat závazky.",
+          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele pracovní neschopnosti v letech 1993–2025 (stav k 31. 12. 2024)",
           sourceUrl: "https://www.cssz.cz/nemocenska-statistika"
         },
         {
           num: 3,
-          headline: "Průměrná délka jedné DPN v roce 2024",
-          stat: "31,21",
-          statSuffix: "dne",
-          context: "Průměrná doba trvání jednoho ukončeného případu DPN v roce 2024 byla 31,21 dne. Pro klienta je to rozdíl mezi pár dny volna a více než měsícem omezeného příjmu.",
-          takeaway: "Pro životko je důležité neřešit jen to, jestli něco nastane, ale jak dlouho to bude trvat. Právě délka výpadku často rozhodne, zda domácnost sahá do rezerv nebo začíná odkládat závazky.",
-          sourceLabel: "ČSSZ – Nemocenská statistika, ukazatele DPN v letech 1993–2025 (stav k 31. 12. 2024)",
-          sourceUrl: "https://www.cssz.cz/nemocenska-statistika"
-        },
-        {
-          num: 4,
           headline: "Vyplácené invalidní důchody k 31. 12. 2024",
           stat: "415 623",
           statSuffix: "vyplácených invalidních důchodů",
@@ -769,17 +749,7 @@
           sourceUrl: "https://www.cssz.cz/duchodova-statistika"
         },
         {
-          num: 5,
-          headline: "Nejvíc se vyplácí invalidita 1. stupně",
-          stat: "180 812",
-          statSuffix: "důchodů 1. stupně",
-          context: "K 31. 12. 2024 evidovala ČSSZ 180 812 invalidních důchodů 1. stupně, 154 947 invalidních důchodů 3. stupně a 79 864 důchodů 2. stupně. Nejčastější tedy není nutně ten nejzávažnější stupeň.",
-          takeaway: "Pro životní pojištění je to dobrá korekce zkratky, že se má řešit jen nejhorší scénář. Klient může narazit i na méně extrémní, ale dlouhodobě finančně citelný stav.",
-          sourceLabel: "ČSSZ – Statistická ročenka z oblasti důchodového pojištění 2024, základní přehled vyplácených invalidních důchodů",
-          sourceUrl: "https://www.cssz.cz/duchodova-statistika"
-        },
-        {
-          num: 6,
+          num: 4,
           headline: "Nově přiznané invalidní důchody v roce 2024",
           stat: "25 014",
           statSuffix: "nových přiznání",
@@ -789,7 +759,7 @@
           sourceUrl: "https://www.cssz.cz/duchodova-statistika"
         },
         {
-          num: 7,
+          num: 5,
           headline: "Průměrná výše invalidního důchodu 3. stupně",
           stat: "17 325 Kč",
           statSuffix: "průměrně měsíčně",
@@ -799,7 +769,7 @@
           sourceUrl: "https://www.cssz.cz/duchodova-statistika"
         },
         {
-          num: 8,
+          num: 6,
           headline: "Akutní hospitalizační případy v ČR v roce 2023",
           stat: "1 801 861",
           statSuffix: "akutních hospitalizací",
@@ -809,7 +779,7 @@
           sourceUrl: "https://drg.uzis.cz/res/file/konference-cz-drg-2024/03-dusek.pdf"
         },
         {
-          num: 9,
+          num: 7,
           headline: "Akutní hospitalizace s operací v roce 2023",
           stat: "564 963",
           statSuffix: "případů s operací",
@@ -819,14 +789,34 @@
           sourceUrl: "https://drg.uzis.cz/res/file/konference-cz-drg-2024/03-dusek.pdf"
         },
         {
+          num: 8,
+          headline: "Hospitalizace pro akutní infarkt myokardu v ČR",
+          stat: "cca 15 000",
+          statSuffix: "hospitalizací ročně",
+          context: "Každý rok je v České republice hospitalizováno přibližně 15 000 pacientů s diagnózou akutního infarktu myokardu (I21 dle MKN-10). Infarkt přitom nepostihuje jen seniory – nezanedbatelná část případů připadá na osoby v produktivním věku.",
+          takeaway: "Infarkt myokardu je klasická životní pojistná událost spojená s pracovní neschopností, možnou invaliditou nebo smrtí. Pro klienta je silnou připomínkou, že srdečně-cévní rizika se netýkají jen starší generace.",
+          sourceLabel: "ÚZIS ČR – Hospitalizovaní v nemocnicích ČR (DRG data, diagnózy skupiny I21)",
+          sourceUrl: "https://www.uzis.cz/index.php?pg=record&id=8239"
+        },
+        {
+          num: 9,
+          headline: "Nová onkologická onemocnění v ČR za rok",
+          stat: "více než 90 000",
+          statSuffix: "nových diagnóz ročně",
+          context: "Podle Národního onkologického registru (NOR) ÚZIS je v České republice ročně diagnostikováno přes 90 000 nových zhoubných nádorů. ČR patří k zemím s nejvyšší incidencí nádorových onemocnění v Evropě.",
+          takeaway: "Onkologická diagnóza zpravidla znamená delší výpadek z práce, opakované hospitalizace a vysoké náklady na léčbu. Pro klienta je to silný argument pro krytí závažných onemocnění v rámci životního pojištění.",
+          sourceLabel: "ÚZIS ČR – Národní onkologický registr (NOR), online databáze SVOD.cz",
+          sourceUrl: "https://www.svod.cz"
+        },
+        {
           num: 10,
-          headline: "Akutní hospitalizace ve věku 65–84 let v roce 2023",
-          stat: "636 300",
-          statSuffix: "hospitalizací",
-          context: "Podle stejného přehledu ÚZIS/NRHZS připadlo v roce 2023 na věkovou skupinu 65–84 let 636 300 akutních hospitalizací. Ve věku 85+ to bylo dalších 101 387 případů.",
-          takeaway: "V životním pojištění a rodinném finančním plánování se vyplatí připomínat i širší rodinný kontext: zdravotní událost se nemusí týkat jen živitele, ale i partnera nebo rodičů, na které rodina časově a finančně doplácí.",
-          sourceLabel: "ÚZIS / NRHZS – Strategické predikce potřeb rezortu zdravotnictví 2024, přehled akutní lůžkové péče (data 2023)",
-          sourceUrl: "https://drg.uzis.cz/res/file/konference-cz-drg-2024/03-dusek.pdf"
+          headline: "Zemřelí v ČR v roce 2022 – příčiny",
+          stat: "119 473",
+          statSuffix: "zemřelých celkem",
+          context: "Podle ČSÚ zemřelo v České republice v roce 2022 celkem 119 473 osob. Nemoci oběhové soustavy (infarkty, mrtvice) způsobily 50 777 úmrtí (42,5 %), zhoubné nádory dalších 31 206 (26,1 %). Tyto dvě příčiny dohromady tvoří více než dvě třetiny všech úmrtí.",
+          takeaway: "Tato karta dává ostatním statistikám kontext: pracovní neschopnost, invalidita a hospitalizace jsou mezikroky – u části klientů jejich zdravotní příběh skončí předčasnou smrtí. Životní pojistka řeší i tento scénář.",
+          sourceLabel: "ČSÚ – Pohyb obyvatelstva ČR 2022, zemřelí podle příčin smrti (Demografická ročenka)",
+          sourceUrl: "https://www.czso.cz/csu/czso/demograficka-rocenka-ceske-republiky"
         }
       ]
     };
@@ -1304,70 +1294,6 @@
       notifyRiseHeight();
     }
 
-    /* ── Print ──────────────────────────────────────────────── */
-    function printSeen() {
-      const visible = [...seen].sort((a, b) => a - b).map(i => CONFIG.TIPS[i]);
-      if (!visible.length) return;
-
-      const content = visible.map(item => `
-        <section style="margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid #dbe5f0;">
-          <div style="font-family:Inter,sans-serif;font-size:12px;font-weight:800;color:#287efd;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">
-            Statistika ${item.num}
-          </div>
-          <h2 style="font-family:Inter,sans-serif;margin:0 0 10px;font-size:24px;line-height:1.2;color:#24537b;">
-            ${escapeHtml(item.headline)}
-          </h2>
-          <div style="font-family:Inter,sans-serif;font-weight:800;font-size:34px;color:#303030;margin-bottom:12px;">
-            ${escapeHtml(item.stat)} <span style="font-size:16px;font-weight:700;color:#5f6b7a;">${escapeHtml(item.statSuffix || "")}</span>
-          </div>
-          <p style="font-size:15px;line-height:1.7;color:#303030;margin:0 0 10px;">
-            ${escapeHtml(item.context)}
-          </p>
-          <div style="background:#f1f5fb;border:1px solid #dbe5f0;border-radius:12px;padding:12px 14px;margin:0 0 12px;">
-            <div style="font-family:Inter,sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#028661;margin-bottom:6px;">
-              Proč je to důležité pro životko
-            </div>
-            <p style="font-size:15px;line-height:1.7;color:#303030;margin:0;">
-              ${escapeHtml(item.takeaway)}
-            </p>
-          </div>
-          <div style="font-size:13px;line-height:1.6;color:#5f6b7a;">
-            <strong>Zdroj:</strong> ${escapeHtml(item.sourceLabel)}
-            ${item.sourceUrl ? `<br><a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" style="color:#287efd;">${escapeHtml(item.sourceUrl)}</a>` : ""}
-          </div>
-        </section>
-      `).join("");
-
-      const win = window.open("", "_blank");
-      if (!win) { alert("Pro tisk povolte vyskakovací okna."); return; }
-
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="cs">
-        <head>
-          <meta charset="UTF-8" />
-          <title>Životní pojištění v číslech – tisk</title>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-          <style>
-            body { font-family:Inter,sans-serif; margin:0 auto; max-width:860px; padding:36px 28px; color:#303030; }
-            h1   { margin:0 0 12px; font-size:34px; color:#24537b; line-height:1.05; }
-            .meta { margin-bottom:24px; font-size:14px; line-height:1.6; color:#5f6b7a; }
-            @media print { body { padding:18px; } a { color:inherit; text-decoration:none; } }
-          </style>
-        </head>
-        <body>
-          <h1>Životní pojištění v číslech</h1>
-          <div class="meta">Přehled statistik zobrazených ve hře. Vygenerováno ${new Date().toLocaleString("cs-CZ")}.</div>
-          ${content}
-        </body>
-        </html>
-      `);
-      win.document.close();
-      win.onload = () => { win.focus(); win.print(); };
-    }
-
     /* ── Init ───────────────────────────────────────────────── */
     function init() {
       $("appTitle").textContent    = CONFIG.APP_TITLE;
@@ -1397,7 +1323,6 @@
 
       $("spinBtn").addEventListener("click", spin);
       $("startOverBtn").addEventListener("click", resetAll);
-      $("printBtn").addEventListener("click", printSeen);
 
       $("wheelSvg").classList.add("spinnable");
       $("wheelSvg").addEventListener("click", spin);
